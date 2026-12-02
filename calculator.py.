@@ -1,50 +1,101 @@
 
-print("================================")
-print("       MY PYTHON CALCULATOR")
-print("================================")
+import math
 
-while True:
-    print("\nChoose an operation:")
+history = []
+
+def show_menu():
+    print("\n==============================")
+    print("     ADVANCED PYTHON CALCULATOR")
+    print("==============================")
     print("1. Addition (+)")
     print("2. Subtraction (-)")
     print("3. Multiplication (*)")
     print("4. Division (/)")
-    print("5. Exit")
+    print("5. Percentage (%)")
+    print("6. Square Root (√)")
+    print("7. Power (x^y)")
+    print("8. View History")
+    print("9. Clear History")
+    print("10. Exit")
+    print("==============================")
 
-    choice = input("\nEnter your choice: ")
+while True:
+    show_menu()
 
-    if choice == "5":
-        print("Thank you for using my calculator!")
-        break
-
-    if choice not in ["1", "2", "3", "4"]:
-        print("Invalid choice. Try again.")
-        continue
+    choice = input("Choose an option: ")
 
     try:
-        num1 = float(input("Enter first number: "))
-        num2 = float(input("Enter second number: "))
+        if choice == "10":
+            print("Thank you for using my calculator!")
+            break
 
-        if choice == "1":
-            answer = num1 + num2
-            print("Answer:", answer)
-
-        elif choice == "2":
-            answer = num1 - num2
-            print("Answer:", answer)
-
-        elif choice == "3":
-            answer = num1 * num2
-            print("Answer:", answer)
-
-        elif choice == "4":
-            if num2 == 0:
-                print("Cannot divide by zero.")
+        elif choice == "8":
+            print("\nCALCULATION HISTORY")
+            if history:
+                for item in history:
+                    print(item)
             else:
+                print("No calculations yet.")
+
+        elif choice == "9":
+            history.clear()
+            print("History cleared.")
+
+        elif choice in ["1", "2", "3", "4", "5", "7"]:
+            num1 = float(input("Enter first number: "))
+            num2 = float(input("Enter second number: "))
+
+            if choice == "1":
+                answer = num1 + num2
+                operation = "+"
+
+            elif choice == "2":
+                answer = num1 - num2
+                operation = "-"
+
+            elif choice == "3":
+                answer = num1 * num2
+                operation = "*"
+
+            elif choice == "4":
+                if num2 == 0:
+                    print("Cannot divide by zero.")
+                    continue
                 answer = num1 / num2
-                print("Answer:", answer)
+                operation = "/"
+
+            elif choice == "5":
+                answer = (num1 / 100) * num2
+                operation = "% of"
+
+            elif choice == "7":
+                answer = num1 ** num2
+                operation = "^"
+
+            result = f"{num1} {operation} {num2} = {answer}"
+            print("\nAnswer:", answer)
+            history.append(result)
+
+        elif choice == "6":
+            number = float(input("Enter a number: "))
+
+            if number < 0:
+                print("Cannot calculate square root of a negative number.")
+                continue
+
+            answer = math.sqrt(number)
+            result = f"√{number} = {answer}"
+
+            print("\nAnswer:", answer)
+            history.append(result)
+
+        else:
+            print("Invalid choice. Please try again.")
 
     except ValueError:
         print("Please enter valid numbers.")
 
-    print("--------------------------------")
+    except OverflowError:
+        print("The result is too large to calculate.")
+
+    print("\nThank you for using the calculator!")
